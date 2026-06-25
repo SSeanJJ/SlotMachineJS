@@ -67,13 +67,51 @@ const getBet = (balance, lines) => {
 const spin = () => {
     const symbols = [];
     for (const [symbol, count] of Object.entries(SYMBOLS_COUNT)) {
-        console.log(symbol, count);
+        for(let i = 0; i < count; i++) {
+            symbols.push(symbol);
+        }
     }
+   const reels = [];
+   for (let i = 0; i < COLS; i++) {
+        reels.push([]);
+        const reelSymbols = [...symbols];
+    for (let j = 0; j < ROWS; j ++) {
+        const randomIndex = Math.floor(Math.random() * reelSymbols.length);
+            const selectedSymbol = reelSymbols[randomIndex];
+            reels[i].push(selectedSymbol);
+            reelSymbols.splice(randomIndex, 1);
+
+//debugging log       
+//    console.log(`  row ${j}: picked "${selectedSymbol}" at index ${randomIndex} | column now:`, reels[i]);
+
+    }
+  }  
+
+  return reels;
 };
 
-spin();
+const transpose = (reels) => {
+    const rows = [];
+  
+  for (let i = 0; i < ROWS; i++ ){
+      rows.push([]);
+      for(let j = 0; j < COLS; j++){
+          rows[i].push(reels[j][i])
+       }
+    }
 
+    return rows
+};
+
+const printRows = (rows) => {
+    
+}
 
 let balance = deposit();
 const numberOfLines = getNumberOfLines();
 const bet = getBet(balance, numberOfLines);
+const reels = spin();
+const rows = transpose(reels);
+
+console.log(reels);
+console.log(rows);
